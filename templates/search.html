@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Students | RateMySchedule</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span class="logo">📅️ RateMySchedule</span>
+      <nav>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('search') }}">🔍 Find</a>
+        <a href="{{ url_for('profile', username='alex_cs') }}">Me</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="layout narrow">
+    <main style="width:100%;">
+      <form method="GET" action="{{ url_for('search') }}" class="search-form">
+        <input type="text" name="q" placeholder="Search by name, course code, or interest…" value="{{ query }}" required>
+        <button type="submit" class="btn-primary">🔍 Search</button>
+      </form>
+
+      {% if query %}
+        <h3>Results for "{{ query }}"</h3>
+        {% if results %}
+          <div class="search-results">
+            {% for uname, info in results %}
+              <a href="{{ url_for('profile', username=uname) }}" class="result-card">
+                <div class="result-avatar">{{ info['name'][:1] }}</div>
+                <div>
+                  <strong>{{ info['name'] }}</strong>
+                  <span class="headline">{{ info['headline'] }}</span>
+                  <span class="courses">{{ info['courses'] | join(', ') }}</span>
+                </div>
+              </a>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="empty-state">
+            <p>🔎 No matches found. Try a different search term.</p>
+          </div>
+        {% endif %}
+      {% else %}
+        <div class="empty-state">
+          <p>🔍 Search for classmates by name or course code (e.g. CS330)</p>
+        </div>
+      {% endif %}
+    </main>
+  </div>
+</body>
+</html>
