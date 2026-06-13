@@ -1,0 +1,331 @@
+/* ── LinkedIn-inspired corporate parody palette ── */
+:root {
+  --blue: #0a66c2;
+  --blue-light: #e8f0fe;
+  --navy: #1e2a3a;
+  --gray-light: #f3f2ef;
+  --gray-border: #dcdcdc;
+  --text: #1a1a1a;
+  --text-muted: #5e5e5e;
+  --white: #ffffff;
+  --shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--gray-light);
+  color: var(--text);
+}
+
+a { text-decoration: none; color: var(--blue); }
+a:hover { text-decoration: underline; }
+
+/* ── Topbar ── */
+.topbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-border);
+  padding: 0 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.topbar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+}
+.logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--blue);
+}
+.beta {
+  font-size: 0.65rem;
+  background: var(--blue);
+  color: white;
+  border-radius: 4px;
+  padding: 1px 6px;
+  vertical-align: super;
+  margin-left: 4px;
+  font-weight: 600;
+}
+nav a {
+  margin-left: 1.5rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+nav a:hover { color: var(--blue); }
+
+/* ── Layout ── */
+.layout {
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  display: flex;
+  gap: 1.5rem;
+}
+.layout.narrow {
+  max-width: 700px;
+}
+
+.left-panel {
+  width: 280px;
+  flex-shrink: 0;
+}
+.feed {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Profile Card ── */
+.profile-card {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  text-align: center;
+}
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.75rem;
+}
+.avatar.big {
+  width: 72px;
+  height: 72px;
+  font-size: 2rem;
+}
+h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+.headline {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+.stats {
+  display: flex;
+  justify-content: space-around;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+.stats strong {
+  color: var(--text);
+  display: block;
+}
+.section-title {
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-align: left;
+  margin: 0.75rem 0 0.5rem;
+}
+.course-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: center;
+}
+.tag {
+  background: var(--blue-light);
+  color: var(--blue);
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  font-weight: 500;
+}
+.endorsements {
+  list-style: none;
+  text-align: left;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.endorsements li { margin-bottom: 0.3rem; }
+.endorsements .empty { font-style: italic; color: #999; }
+hr { margin: 0.75rem 0; border: none; border-top: 1px solid var(--gray-border); }
+
+/* ── Feed ── */
+.post-box {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.post-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.post-box select, .post-box textarea {
+  border: 1px solid var(--gray-border);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+.post-box textarea { resize: vertical; }
+.btn-primary {
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-end;
+}
+.btn-primary:hover { background: #084ea2; }
+
+.feed-header {
+  margin-bottom: 0.75rem;
+}
+.feed-header h3 { font-size: 1rem; color: var(--text-muted); }
+
+.post-card {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+}
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+.post-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.post-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: block;
+}
+.post-content {
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.85rem;
+}
+.like-btn {
+  background: none;
+  border: 1px solid var(--gray-border);
+  border-radius: 20px;
+  padding: 0.2rem 0.8rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: 0.1s;
+}
+.like-btn:hover {
+  background: var(--blue-light);
+  border-color: var(--blue);
+  color: var(--blue);
+  text-decoration: none;
+}
+.post-type-badge {
+  background: var(--gray-light);
+  padding: 0.15rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+/* ── Empty state ── */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-muted);
+}
+.empty-state p { font-size: 1.1rem; margin-bottom: 0.5rem; }
+.empty-state .sub { font-size: 0.9rem; }
+
+/* ── Search ── */
+.search-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.search-form input {
+  flex: 1;
+  border: 1px solid var(--gray-border);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.95rem;
+}
+.search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.result-card {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: 0.1s;
+  color: var(--text);
+}
+.result-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  text-decoration: none;
+}
+.result-avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--blue);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.result-card .headline {
+  display: block;
+  font-size: 0.8rem;
+  margin: 0;
+}
+.result-card .courses {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--blue);
+}
+
+/* ── Responsive (hackathon-tier) ── */
+@media (max-width: 760px) {
+  .layout { flex-direction: column; }
+  .left-panel { width: 100%; }
+}
