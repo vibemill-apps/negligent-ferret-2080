@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RateMySchedule – College Course LinkedIn</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span class="logo">📅️ RateMySchedule <span class="beta">BETA</span></span>
+      <nav>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('search') }}">🔍 Find</a>
+        <a href="{{ url_for('profile', username=current_user) }}">👤 Me</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="left-panel">
+      <div class="profile-card">
+        <div class="avatar">{{ user.name[:1] }}</div>
+        <h2>{{ user.name }}</h2>
+        <p class="headline">{{ user.headline }}</p>
+        <div class="stats">
+          <span><strong>{{ user.connections }}</strong> connections</span>
+          <span><strong>{{ user.profile_views }}</strong> profile views</span>
+        </div>
+        <hr>
+        <p class="section-title">My Courses</p>
+        <div class="course-tags">
+          {% for c in user.courses %}
+            <span class="tag">{{ c }}</span>
+          {% endfor %}
+        </div>
+        <hr>
+        <p class="section-title">Endorsements</p>
+        <ul class="endorsements">
+          {% for e in user.endorsements %}
+            <li>👍 {{ e }}</li>
+          {% else %}
+            <li class="empty">No endorsements yet — be the first?</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </aside>
+
+    <main class="feed">
+      <div class="post-box">
+        <form action="{{ url_for('new_post') }}" method="POST">
+          <select name="type">
+            <option value="study_group">👥 Study Group</option>
+            <option value="course_review">⭐ Course Review</option>
+            <option value="general">💬 General</option>
+          </select>
+          <textarea name="content" rows="2" placeholder="Share something with your course network…" required></textarea>
+          <button type="submit" class="btn-primary">Post →</button>
+        </form>
+      </div>
+
+      <div class="feed-header">
+        <h3>📊 Feed</h3>
+      </div>
+
+      {% for post in posts %}
+        <div class="post-card">
+          <div class="post-header">
+            <span class="post-avatar">{{ users_lookup[post.author]['name'][:1] }}</span>
+            <div>
+              <strong>{{ users_lookup[post.author]['name'] }}</strong>
+              <span class="post-time">{{ post.timestamp }}</span>
+            </div>
+          </div>
+          <p class="post-content">{{ post.content }}</p>
+          <div class="post-actions">
+            <a href="{{ url_for('like_post', post_id=post.id) }}" class="like-btn">👍 {{ post.likes }}</a>
+            <span class="post-type-badge">{{ post.type.replace('_', ' ') }}</span>
+          </div>
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <p>🎓 No posts yet! Your campus network is quiet…</p>
+          <p class="sub">Be the first to post a study group or course review.</p>
+        </div>
+      {% endfor %}
+    </main>
+  </div>
+
+  <script>
+    // trivial interactivity: auto-refresh likes are handled by redirect
+  </script>
+</body>
+</html>
+<!-- tweak -->
